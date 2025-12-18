@@ -24,10 +24,18 @@ impl CreusotPaths {
             Ok(path) => path,
             Err(_) => project_dirs.data_dir().to_path_buf(),
         };
+        let config_dir = match env::var("CREUSOT_CONFIG_HOME").map(PathBuf::from) {
+            Ok(path) => path,
+            Err(_) => project_dirs.config_dir().to_path_buf(),
+        };
+        let cache_dir = match env::var("CREUSOT_CACHE_HOME").map(PathBuf::from) {
+            Ok(path) => path,
+            Err(_) => project_dirs.cache_dir().to_path_buf(),
+        };
 
         Self {
-            cache_dir: project_dirs.cache_dir().to_path_buf(),
-            config_dir: project_dirs.config_dir().to_path_buf(),
+            cache_dir,
+            config_dir,
             data_dir,
         }
     }
